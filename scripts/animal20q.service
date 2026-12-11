@@ -1,0 +1,15 @@
+[Unit]
+Description=Animal 20Q AI (Raspberry Pi + Arduino + Galaxy Tab)
+After=network.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=/bin/bash __DIR__/scripts/run.sh --headless
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

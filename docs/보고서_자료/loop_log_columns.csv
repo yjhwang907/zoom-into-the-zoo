@@ -1,0 +1,19 @@
+column,definition / unit
+time,Local time on the Pi when the row was written (ISO 8601)
+session,Game ID (start time of the game). Same ID = same game
+event,answer = child answered a question; guess = child said yes/no to the kiosk guess; back = undo; session_end = game ended
+q_no,Questions asked so far (after this answer)
+question_id,Question ID in the workbook (1단계 질문표)
+answer,"Button 0-3 = option order, unknown = ""I don't know"". On guess rows: yes / no"
+rt_s,Child response time: question shown to button press (s)
+top_animal,Most probable animal after this answer (ML model)
+top_p,"Probability of that animal, 0-1 (model confidence)"
+margin,Top probability minus second. Guess rule: top_p >= 0.85 and margin >= 0.45
+b2_alive,Shadow baseline B2 (strict filter) on the same answers: animals not contradicted by any answer
+b2_guess,Animal B2 would guess now (only when b2_alive = 1; 0 alive = B2 has lost the true animal)
+next_screen,"Screen shown after the press (q = next question, guess, say = message, ...)"
+engine_ms,Compute time: update answer + probabilities + choose next action (ms)
+view_ms,GPIO button interrupt to next screen content decided (ms)
+publish_ms,GPIO button interrupt to frame sent to the tablet (ms). Excludes tablet browser drawing time
+outcome,guess rows: correct / wrong. session_end rows: won / lost / quit
+truth,Animal the child confirmed (on a correct guess or the answer-picking screen); blank if unknown
